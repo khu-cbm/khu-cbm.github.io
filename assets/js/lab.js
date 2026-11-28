@@ -626,8 +626,6 @@
   const DEGREE_LABEL = { master: "Master's Thesis", doctoral: 'Doctoral Dissertation' };
   const DEGREE_KEY = { "Master's Thesis": 'master', 'Doctoral Dissertation': 'doctoral' };
   const typeOf = (p) => (PUB_TYPES[p.pub_type] ? p.pub_type : 'journal');
-  // 국내/국제 자동 구분: 제목·학술지에 한글이 있거나 학술지·학회 이름에 Korea/한국/대한이 들어가면 국내
-  const isDomestic = (p) => /[\uac00-\ud7a3]/.test(`${p.title || ''} ${p.venue || ''}`) || /\bkorea(n)?\b|한국|대한/i.test(p.venue || '');
 
   // 구성원 정보의 '학위논문 제목'(졸업 학위 석사·박사)을 Thesis 항목으로 자동 표시
   function withMemberTheses(pubs, members) {
@@ -808,24 +806,6 @@
     const recent = sortPubs(pubs.filter((p) => !p.hidden)).slice(0, 5);
     pubBox.innerHTML = recent.length ? `<ol class="pub-list">${recent.map((p) => pubItem(p, mm)).join('')}</ol>`
       : emptyBox(tr('아직 등록된 논문이 없습니다.', 'No publications yet.'));
-    // 숫자 요약 (자동 집계)
-    const statBox = $('#home-stats');
-    if (statBox) {
-      const all = withMemberTheses(pubs, members).filter((p) => !p.hidden);
-      const cnt = (k) => all.filter((p) => typeOf(p) === k).length;
-      const current = members.filter((m) => m.visible !== false && m.position !== '졸업생').length;
-      const alumni = members.filter((m) => m.visible !== false && m.position === '졸업생').length;
-      const stats = [
-        [cnt('journal'), tr('학술지 논문', 'Journal articles'), '/publications/'],
-        [cnt('conference'), tr('학회 발표', 'Presentations'), '/publications/?type=conference'],
-        [cnt('thesis'), tr('학위논문', 'Theses'), '/publications/?type=thesis'],
-        [cnt('patent'), tr('특허', 'Patents'), '/publications/?type=patent'],
-        [current, tr('구성원', 'Members'), '/members/'],
-        [alumni, tr('졸업생', 'Alumni'), '/members/'],
-      ].filter((x) => x[0] > 0);
-      statBox.innerHTML = stats.map(([n, l, href]) => `<a class="stat" href="${link(href)}"><strong>${n}</strong><span>${esc(l)}</span></a>`).join('');
-      statBox.hidden = !stats.length;
-    }
     const box = $('#home-news');
     const news = sortNews(gallery).slice(0, 5);
     if (news.length) {
@@ -1087,11 +1067,7 @@
       const years = [];
       const ND = tr('연도 미상', 'n.d.');
       list.forEach((p) => { const y = p.year || ND; if (!years.includes(y)) years.push(y); });
-      const body = years.map((y) => `<section class="pub-year"><h2 class="year-title">${esc(y)}</h2><ol class="pub-list">${list.filter((p) => (p.year || ND) === y).map((p) => pubItem(p, mm).replace('<li class="pub', `<li data-region="${isDomestic(p) ? 'dom' : 'intl'}" class="pub`)).join('')}</ol></section>`).join('');
-      if (k !== 'journal' && k !== 'conference') return body;
-      const nDom = list.filter(isDomestic).length, nIntl = list.length - nDom;
-      if (!nDom || !nIntl) return body;
-      return `<div class="filter-bar region-filter"><button class="chip active" data-region-filter="">${tr('전체', 'All')} ${list.length}</button><button class="chip" data-region-filter="intl">${tr('국제', 'International')} ${nIntl}</button><button class="chip" data-region-filter="dom">${tr('국내', 'Domestic')} ${nDom}</button></div>` + body;
+      return years.map((y) => `<section class="pub-year"><h2 class="year-title">${esc(y)}</h2><ol class="pub-list">${list.filter((p) => (p.year || ND) === y).map((p) => pubItem(p, mm)).join('')}</ol></section>`).join('');
     };
     root.innerHTML = notConfiguredNote() + `<div class="page-head"><h1>${tr('논문', 'Publications')}</h1><div class="page-actions">` +
       (Auth.approved() ? `<button class="btn btn-primary" data-add-pub>+ 등록</button>` : '') + `</div></div>
@@ -1104,12 +1080,6 @@
       $$('.pub-tabs .tab', root).forEach((x) => x.classList.toggle('active', x === b));
       $$('[data-pane]', root).forEach((pn) => { pn.hidden = pn.dataset.pane !== b.dataset.tab; });
       const u = new URL(location.href); if (b.dataset.tab !== 'journal') u.searchParams.set('type', b.dataset.tab); else u.searchParams.delete('type'); history.replaceState(null, '', u);
-    }));
-    $$('[data-region-filter]', root).forEach((c) => c.addEventListener('click', () => {
-      const pane = c.closest('[data-pane]'); const v = c.dataset.regionFilter;
-      $$('[data-region-filter]', pane).forEach((x) => x.classList.toggle('active', x === c));
-      $$('li.pub[data-region]', pane).forEach((li) => { li.hidden = !!v && li.dataset.region !== v; });
-      $$('.pub-year', pane).forEach((sec) => { sec.hidden = !$$('li.pub[data-region]', sec).some((li) => !li.hidden); });
     }));
     const reload = () => pages.publications();
     const add = $('[data-add-pub]', root);

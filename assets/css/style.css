@@ -475,11 +475,3 @@ h1, h2, h3 { text-wrap: balance; }
 .brand-en { overflow: visible; text-overflow: clip; }
 @media (max-width: 640px) { .brand-en { max-width: none; } .brand-en, .brand-dept { overflow: hidden; text-overflow: ellipsis; } }
 .join-contact { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-weight: 600; color: var(--ink); }
-/* 첫 화면 숫자 요약 */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 26px; max-width: 760px; }
-.stat { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); text-decoration: none; }
-.stat:hover { border-color: var(--accent); text-decoration: none; }
-.stat strong { font-size: 1.5rem; line-height: 1.1; color: var(--accent); }
-.stat span { font-size: .8rem; color: var(--ink-2); }
-@media (max-width: 600px) { .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; } .stat { padding: 10px; } .stat strong { font-size: 1.25rem; } }
-.region-filter { margin: 14px 0 4px; }
