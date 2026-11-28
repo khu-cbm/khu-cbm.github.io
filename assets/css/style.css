@@ -325,7 +325,8 @@ body.modal-open { overflow: hidden; }
 .member-wide .member-photo img { width: 128px; height: 128px; }
 .member-wide .member-body { flex: 1; display: grid; grid-template-columns: fit-content(44%) minmax(0, 1fr); gap: 22px; }
 .member-wide .member-edu li { white-space: nowrap; }
-@media (min-width: 761px) { .pi-body .member-edu li { white-space: nowrap; } }
+.pi-body .member-edu li { white-space: nowrap; }
+.member-edu li.fit-wrap { white-space: normal; }
 .member-wide h3 { font-size: 1.25rem; }
 .member-wide .member-pubs { margin-top: 0; padding-top: 0; border-top: 0; padding-left: 20px; border-left: 1px solid var(--line); font-size: .88rem; }
 .member-wide .member-pubs li { margin: 5px 0; }
@@ -393,11 +394,10 @@ details.news-item[data-empty] > summary { cursor: default; }
 .pi-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 1.1rem; }
 .pi-name .btn { margin-left: auto; }
 .pi-h { font-size: .9rem; margin: 14px 0 6px; color: var(--ink-2); }
-@media (max-width: 640px) { .pi-card { flex-direction: column; } .pi-photo { width: 120px; height: 150px; } }
+@media (max-width: 640px) { .pi-card { flex-direction: column; align-items: stretch; } .pi-photo { width: 120px; height: 150px; align-self: flex-start; } }
 /* 최근 연구 실적: 항목마다 두 줄까지만, 나머지는 … */
 .member-pubs li { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-@media (max-width: 1000px) { .member-wide .member-body { grid-template-columns: 1fr; gap: 12px; } .member-wide .member-pubs { padding-left: 0; border-left: 0; padding-top: 10px; border-top: 1px dashed var(--line); } }
-@media (max-width: 760px) { .member-wide .member-edu li { white-space: normal; } }
+@media (max-width: 1000px) { .member-wide .member-body { grid-template-columns: minmax(0, 1fr); gap: 12px; } .member-wide .member-pubs { padding-left: 0; border-left: 0; padding-top: 10px; border-top: 1px dashed var(--line); } }
 .member-wide .member-career { margin-top: 6px; }
 .member-wide .member-career li { font-size: .8rem; }
 .lib-preview { grid-column: 1 / -1; max-height: 220px; overflow: auto; } .lib-preview li { margin: 3px 0; }

@@ -1790,6 +1790,44 @@
     document.title = (t ? t + ' | ' : '') + 'Clinical Biomechanics Lab';
   }
 
+  // 학력·경력 한 줄 맞춤: 좁은 화면에서 넘치면 글자를 조금 줄이고, 그래도 넘치면 긴 학교 이름을 약자로(전체 이름은 길게 누르면 보임)
+  const FIT_SEL = '.pi-body .member-edu li, .member-wide .member-edu li';
+  const initials = (words) => words.filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('');
+  const SHORTEN = [
+    (s) => s.replace(/\bDepartment of\b/g, 'Dept. of'),
+    (s) => s.replace(/\bUniversity of [A-Z][A-Za-z]*(?:\s+(?:of|for|and|&|[A-Z][A-Za-z]*))*/g, (m) => { const a = 'U' + initials(m.split(/\s+/).slice(2)); return a.length >= 3 ? a : m.replace('University', 'Univ.'); }),
+    (s) => s.replace(/\b(?:[A-Z][A-Za-z]+\s+){1,3}University\b/g, (m) => initials(m.split(/\s+/))),
+  ];
+  function fitLines() {
+    const narrow = matchMedia('(max-width: 760px)').matches;
+    const lists = new Set($$(FIT_SEL).map((li) => li.parentElement));
+    lists.forEach((ul) => {
+      const items = [...ul.children];
+      items.forEach((li) => {
+        if (li.dataset.full == null) li.dataset.full = li.textContent;
+        li.textContent = li.dataset.full; li.style.fontSize = ''; li.classList.remove('fit-wrap'); li.removeAttribute('title');
+      });
+      if (!narrow) return;
+      const base = parseFloat(getComputedStyle(ul.children[0] || ul).fontSize);
+      const over = (li) => li.scrollWidth > li.clientWidth + 1;
+      // 한 목록 안에서는 글자 크기를 똑같이: 각 줄이 들어가는 가장 큰 크기를 구해 그중 가장 작은 값으로
+      let size = base;
+      items.forEach((li) => {
+        for (let lvl = 0; lvl <= SHORTEN.length; lvl++) {
+          li.textContent = SHORTEN.slice(0, lvl).reduce((t, f) => f(t), li.dataset.full);
+          let fs = base; li.style.fontSize = fs + 'px';
+          while (over(li) && fs > 12) { fs -= 0.25; li.style.fontSize = fs + 'px'; }
+          if (!over(li)) { size = Math.min(size, fs); if (lvl) li.title = li.dataset.full; return; }
+        }
+        li.textContent = li.dataset.full; li.classList.add('fit-wrap');
+      });
+      items.forEach((li) => { li.style.fontSize = size < base ? size + 'px' : ''; });
+    });
+  }
+  let fitTimer;
+  const fitSoon = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitLines, 60); };
+  addEventListener('resize', fitSoon);
+
   async function boot() {
     applyLang();
     applyContact().catch(() => {});
@@ -1801,6 +1839,8 @@
     renderAuthNav();
     renderPasswordBanner();
     const page = document.body.dataset.page;
+    const app0 = $('#app');
+    if (app0) new MutationObserver(fitSoon).observe(app0, { childList: true, subtree: true });
     if (pages[page]) {
       try { await pages[page](); } catch (e) {
         console.error(e);
