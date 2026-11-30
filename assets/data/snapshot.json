@@ -89,20 +89,23 @@
    "joined": "",
    "name": "왕준식",
    "name_en": "Junsig Wang",
+   "openalex": "A5018097365",
+   "openalex_candidates": [],
+   "openalex_rejected": [],
    "orcid": "0000-0002-7025-1812",
-   "photo_url": "",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/d9e92ae0-151c-4993-9a03-851cf71feebf/profile-1796010034773-c8r0a.jpg",
    "position": "교수",
    "pub_from": null,
    "pub_until": null,
    "research": "운동역학, 정형외과 바이오메카닉스",
-   "scholar_url": "https://scholar.google.com/citations?user=Xls0t9QAAAAJ",
+   "scholar_url": "",
    "semantic_scholar": "2110181390",
    "slug": "m-2aae5ff3",
    "sort_order": 1,
    "thesis": "",
    "thesis_en": "",
    "tr_hash": "39748a42bd0baa029731dafe57fa66427a58dd476e041c3723b666632c63adb0",
-   "updated_at": "2026-11-28T07:00:29.929235+00:00",
+   "updated_at": "2026-11-30T04:37:24.455378+00:00",
    "visible": true
   },
   {
@@ -121,8 +124,32 @@
    "joined": "",
    "name": "성정하",
    "name_en": "Jung-ha Sung",
+   "openalex": "",
+   "openalex_candidates": [
+    {
+     "id": "A5059048748",
+     "inst": "Kyung Hee University",
+     "name": "Jung-Ha Sung",
+     "recent": [
+      {
+       "t": "The effects of shoulder abduction angle and elastic band resistance on shoulder muscle activity during external rotation",
+       "y": 2026
+      },
+      {
+       "t": "Biomechanical changes after total vs. resurfacing hip replacement: a systematic review",
+       "y": 2025
+      },
+      {
+       "t": "Effect of Reformer Spring Resistance Modifications on Core Muscle Activity During Basic Core Muscle Exercises",
+       "y": 2024
+      }
+     ],
+     "works": 6
+    }
+   ],
+   "openalex_rejected": [],
    "orcid": "",
-   "photo_url": "",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/d9e92ae0-151c-4993-9a03-851cf71feebf/profile-1796011421622-j4axl.jpg",
    "position": "박사수료",
    "pub_from": null,
    "pub_until": null,
@@ -134,7 +161,7 @@
    "thesis": "",
    "thesis_en": "",
    "tr_hash": null,
-   "updated_at": "2026-11-28T06:50:07.739158+00:00",
+   "updated_at": "2026-11-30T04:38:02.621673+00:00",
    "visible": true
   },
   {
@@ -153,6 +180,30 @@
    "joined": "",
    "name": "전성환",
    "name_en": "Sung-hwan Jeon",
+   "openalex": "",
+   "openalex_candidates": [
+    {
+     "id": "A5100746890",
+     "inst": "Chonnam National University, Northwestern University",
+     "name": "Seong-Jin Park",
+     "recent": [
+      {
+       "t": "System-level evaluation of high-efficiency tandem and bifacial PV modules for space-constrained buildings",
+       "y": 2026
+      },
+      {
+       "t": "Modification of hydrogen-related bonding and asymmetric charge-loss behavior in Si-rich SiNx films under N2 plasma expos",
+       "y": 2026
+      },
+      {
+       "t": "Effects of Flap Management and Membrane Fixation on Augmented Ridge Dimensions in Guided Bone Regeneration: A Preclinica",
+       "y": 2026
+      }
+     ],
+     "works": 327
+    }
+   ],
+   "openalex_rejected": [],
    "orcid": "",
    "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/ce2e4265-229d-4930-9ace-f3685e1e412d/profile-1795850528256-pl34t.jpg",
    "position": "석사과정",
@@ -166,7 +217,7 @@
    "thesis": "",
    "thesis_en": "",
    "tr_hash": "a34fe6f9847e8ed3af5db7e59cd42b8dfe19866be04f6deda8f0e3adcd50f75c",
-   "updated_at": "2026-11-28T07:24:09.268408+00:00",
+   "updated_at": "2026-11-30T04:37:27.80552+00:00",
    "visible": true
   },
   {
@@ -185,8 +236,72 @@
    "joined": "",
    "name": "김희정",
    "name_en": "Heejeong Kim",
+   "openalex": "",
+   "openalex_candidates": [
+    {
+     "id": "A5107860388",
+     "inst": "Pusan National University Hospital, Pusan National University",
+     "name": "Hee-Jeong Kim",
+     "recent": [
+      {
+       "t": "Intensive vs Conventional Blood Pressure Lowering After Endovascular Thrombectomy in Acute Ischemic Stroke: The OPTIMAL-",
+       "y": 2023
+      },
+      {
+       "t": "An Evaluation of the Appropriateness of Platelet Transfusion and Transfusion Effects of Platelet Products",
+       "y": 2023
+      },
+      {
+       "t": "Age-Specific Reference Values of Anti-Müllerian Hormone in Korean Women with Normal Menstruation: Time Trend and Clinica",
+       "y": 2021
+      }
+     ],
+     "works": 41
+    },
+    {
+     "id": "A5100688810",
+     "inst": "Sungkyunkwan University",
+     "name": "Heejeong Kim",
+     "recent": [
+      {
+       "t": "Developmentally Guided Differentiation of Ventral Midbrain Dopaminergic Cells Validated in Proteopathy‐Based Parkinson's",
+       "y": 2026
+      },
+      {
+       "t": "Accelerated iterative image reconstruction in computed tomography using Dykstra-like splitting",
+       "y": 2025
+      },
+      {
+       "t": "AIMP2 accumulation in brain leads to cognitive deficits and blood secretion in Parkinson’s disease",
+       "y": 2024
+      }
+     ],
+     "works": 36
+    },
+    {
+     "id": "A5110575967",
+     "inst": "Baekseok University",
+     "name": "Hee-Jeong Kim",
+     "recent": [
+      {
+       "t": "Validity evaluation of a mock examination including multimedia-assisted items for the Korean Nursing Licensing Examinati",
+       "y": 2026
+      },
+      {
+       "t": "Impact of Resilience, Emotional Exhaustion, and Communication Competency on Organizational Commitment Among Nurses in a ",
+       "y": 2025
+      },
+      {
+       "t": "Changes in Acromion Height, Craniovertebral Angle and Muscle Tone after Strengthening, Self-Stretching, and Mixed Exerci",
+       "y": 2025
+      }
+     ],
+     "works": 41
+    }
+   ],
+   "openalex_rejected": [],
    "orcid": "",
-   "photo_url": "",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/d9e92ae0-151c-4993-9a03-851cf71feebf/profile-1796009786372-3ao8d.jpg",
    "position": "박사수료",
    "pub_from": null,
    "pub_until": null,
@@ -198,7 +313,7 @@
    "thesis": "",
    "thesis_en": "",
    "tr_hash": null,
-   "updated_at": "2026-11-28T06:50:07.811707+00:00",
+   "updated_at": "2026-11-30T04:38:00.952275+00:00",
    "visible": true
   },
   {
@@ -217,8 +332,32 @@
    "joined": "",
    "name": "이현수",
    "name_en": "Hyunsoo Lee",
+   "openalex": "",
+   "openalex_candidates": [
+    {
+     "id": "A5102003555",
+     "inst": "Hanyang University",
+     "name": "Hyun‐Soo Lee",
+     "recent": [
+      {
+       "t": "A Moderated Mediation Model of Coaching Experience, Succession Readiness, and Willingness in Family Business Succession ",
+       "y": 2025
+      },
+      {
+       "t": "Ownership Structure and Corporate Performance : Evidence from Family-Owned and PEF-Invested Firms on the Korea Exchange",
+       "y": 2025
+      },
+      {
+       "t": "The Impact of Perceived Organizational Culture Types on Job Satisfaction among Corporate R&D Employees: The Mediating Ef",
+       "y": 2025
+      }
+     ],
+     "works": 269
+    }
+   ],
+   "openalex_rejected": [],
    "orcid": "",
-   "photo_url": "",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/d9e92ae0-151c-4993-9a03-851cf71feebf/profile-1796010050716-6fba2.jpg",
    "position": "석사과정",
    "pub_from": null,
    "pub_until": null,
@@ -230,7 +369,42 @@
    "thesis": "",
    "thesis_en": "",
    "tr_hash": null,
-   "updated_at": "2026-11-28T07:19:54.311975+00:00",
+   "updated_at": "2026-11-30T04:37:26.107722+00:00",
+   "visible": true
+  },
+  {
+   "bio": "",
+   "bio_en": "",
+   "created_at": "2026-11-30T03:40:32.31739+00:00",
+   "current_position": "",
+   "current_position_en": "",
+   "degree": "",
+   "education": "",
+   "education_en": "",
+   "email": "solmeekim21@khu.ac.kr",
+   "grad_year": "",
+   "homepage": "",
+   "id": "4376615e-e05f-4f34-b67a-1a3b86735eb7",
+   "joined": "",
+   "name": "김솔미",
+   "name_en": "Solmee Kim",
+   "openalex": "",
+   "openalex_candidates": [],
+   "openalex_rejected": [],
+   "orcid": "",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/d9e92ae0-151c-4993-9a03-851cf71feebf/profile-1796010060060-3kvn8.jpg",
+   "position": "석사과정",
+   "pub_from": null,
+   "pub_until": null,
+   "research": "",
+   "scholar_url": "",
+   "semantic_scholar": "",
+   "slug": "m-de9f53a6",
+   "sort_order": 100,
+   "thesis": "",
+   "thesis_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T03:41:00.289287+00:00",
    "visible": true
   },
   {
@@ -249,6 +423,9 @@
    "joined": "",
    "name": "박주호",
    "name_en": "Jooho Park",
+   "openalex": "",
+   "openalex_candidates": [],
+   "openalex_rejected": [],
    "orcid": "0009-0002-2137-336X",
    "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/5717a447-392f-4506-94c6-884a7c8bcbae/profile-1795852561627-vrowc.jpg",
    "position": "석사수료",
@@ -281,8 +458,11 @@
    "joined": "",
    "name": "염미림",
    "name_en": "Mirim Yeom",
+   "openalex": "",
+   "openalex_candidates": [],
+   "openalex_rejected": [],
    "orcid": "",
-   "photo_url": "",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/d9e92ae0-151c-4993-9a03-851cf71feebf/profile-1796009821210-hqtjg.jpg",
    "position": "박사과정",
    "pub_from": null,
    "pub_until": null,
@@ -294,7 +474,7 @@
    "thesis": "",
    "thesis_en": "",
    "tr_hash": null,
-   "updated_at": "2026-11-28T04:42:53.659642+00:00",
+   "updated_at": "2026-11-30T03:37:01.491368+00:00",
    "visible": true
   }
  ],
@@ -386,6 +566,34 @@
    "year": 2026
   },
   {
+   "authors": "Jung-ha Sung, Geon-Tak Kim, Hyeri Shin, DooHyung Lee, Junsig Wang",
+   "created_at": "2026-11-30T03:26:06.906324+00:00",
+   "degree": "",
+   "doi": "10.1038/s41598-025-34767-w",
+   "event_date": null,
+   "hidden": false,
+   "id": "4cdada30-022e-4975-b391-dbe33c1b9876",
+   "key": "doi:10.1038/s41598-025-34767-w",
+   "location": "",
+   "member_ids": [
+    "c2191772-7d2d-4255-91a7-8039513c07ba",
+    "20052a2c-f370-44f6-a7bd-31a82c5c342d"
+   ],
+   "patent_no": "",
+   "patent_status": "",
+   "presentation": "",
+   "pub_type": "journal",
+   "source": "manual",
+   "title": "The effects of shoulder abduction angle and elastic band resistance on shoulder muscle activity during external rotation exercises",
+   "title_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T03:26:06.906324+00:00",
+   "url": "https://doi.org/10.1038/s41598-025-34767-w",
+   "venue": "Scientific Reports",
+   "venue_en": "",
+   "year": 2026
+  },
+  {
    "authors": "Jung-ha Sung, Junsig Wang",
    "created_at": "2026-11-28T06:00:09.264037+00:00",
    "degree": "",
@@ -441,6 +649,141 @@
    "year": 2026
   },
   {
+   "authors": "Weishuai Guo, Youngsuk Kim, Junsig Wang, Tengfei Dong, Xuan Tang, Sukwon Kim",
+   "created_at": "2026-11-30T04:38:07.202274+00:00",
+   "degree": "",
+   "doi": "10.52082/jssm.2025.195",
+   "event_date": null,
+   "hidden": false,
+   "id": "cc11ca71-34c0-432a-ac7b-d5c9e26d9d80",
+   "key": "doi:10.52082/jssm.2025.195",
+   "location": "",
+   "member_ids": [
+    "20052a2c-f370-44f6-a7bd-31a82c5c342d"
+   ],
+   "patent_no": "",
+   "patent_status": "",
+   "presentation": "",
+   "pub_type": "journal",
+   "source": "auto",
+   "title": "60-Second Static Stretching of Lower Limb Muscles Disrupts Muscular Performance and Control in Active Male Adults",
+   "title_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T04:38:07.202274+00:00",
+   "url": "https://doi.org/10.52082/jssm.2025.195",
+   "venue": "Journal of Sports Science and Medicine",
+   "venue_en": "",
+   "year": 2025
+  },
+  {
+   "authors": "Jung-Ha Sung, Geon-Tak Kim, Lee Jae-Moo, Hyun Chul Jung, Junsig Wang",
+   "created_at": "2026-11-30T04:38:09.250745+00:00",
+   "degree": "",
+   "doi": "10.1055/a-2542-9124",
+   "event_date": null,
+   "hidden": false,
+   "id": "f7ddb149-2fc3-4061-aeb2-e7387f3918dc",
+   "key": "doi:10.1055/a-2542-9124",
+   "location": "",
+   "member_ids": [
+    "20052a2c-f370-44f6-a7bd-31a82c5c342d"
+   ],
+   "patent_no": "",
+   "patent_status": "",
+   "presentation": "",
+   "pub_type": "journal",
+   "source": "auto",
+   "title": "Biomechanical changes after total vs. resurfacing hip replacement: a systematic review",
+   "title_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T04:38:09.250745+00:00",
+   "url": "https://doi.org/10.1055/a-2542-9124",
+   "venue": "International Journal of Sports Medicine",
+   "venue_en": "",
+   "year": 2025
+  },
+  {
+   "authors": "Zhitao Yang, Youngsuk Kim, Zihao Zhao, Weiping Feng, Junsig Wang, Sukwon Kim",
+   "created_at": "2026-11-30T04:38:07.874237+00:00",
+   "degree": "",
+   "doi": "10.62617/mcb550",
+   "event_date": null,
+   "hidden": false,
+   "id": "1ab93c9b-7358-44f0-a463-2c97e17cf19d",
+   "key": "doi:10.62617/mcb550",
+   "location": "",
+   "member_ids": [
+    "20052a2c-f370-44f6-a7bd-31a82c5c342d"
+   ],
+   "patent_no": "",
+   "patent_status": "",
+   "presentation": "",
+   "pub_type": "journal",
+   "source": "auto",
+   "title": "Effect of basketball shooting distance and skill level on muscle activity and joint energy production of upper extremity",
+   "title_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T04:38:07.874237+00:00",
+   "url": "https://doi.org/10.62617/mcb550",
+   "venue": "Molecular & cellular biomechanics",
+   "venue_en": "",
+   "year": 2025
+  },
+  {
+   "authors": "Jung-Ha Sung, Geon-Tak Kim, Lee Jae-Moo, Hyun-Chu Jung, Junsig Wang",
+   "created_at": "2026-11-30T04:38:09.944676+00:00",
+   "degree": "",
+   "doi": "10.37766/inplasy2024.7.0125",
+   "event_date": null,
+   "hidden": false,
+   "id": "5f73833e-86b3-4621-9354-7d8ee53f5978",
+   "key": "doi:10.37766/inplasy2024.7.0125",
+   "location": "",
+   "member_ids": [
+    "20052a2c-f370-44f6-a7bd-31a82c5c342d"
+   ],
+   "patent_no": "",
+   "patent_status": "",
+   "presentation": "",
+   "pub_type": "journal",
+   "source": "auto",
+   "title": "Biomechanical changes following total hip replacement vs. hip resurfacing replacement during activities of daily living",
+   "title_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T04:38:09.944676+00:00",
+   "url": "https://doi.org/10.37766/inplasy2024.7.0125",
+   "venue": "",
+   "venue_en": "",
+   "year": 2024
+  },
+  {
+   "authors": "Hyun Seo Ko, Hyung-Ung Jung, Tae‐Young Park, Jong-Kook Song, Junsig Wang, Hyun Chul Jung",
+   "created_at": "2026-11-30T04:38:05.803929+00:00",
+   "degree": "",
+   "doi": "10.3389/fphys.2024.1435671",
+   "event_date": null,
+   "hidden": false,
+   "id": "8c04c8bb-4e75-43e3-8e31-1d9ea64f4bd1",
+   "key": "doi:10.3389/fphys.2024.1435671",
+   "location": "",
+   "member_ids": [
+    "20052a2c-f370-44f6-a7bd-31a82c5c342d"
+   ],
+   "patent_no": "",
+   "patent_status": "",
+   "presentation": "",
+   "pub_type": "journal",
+   "source": "auto",
+   "title": "Comparisons of functional movements and core muscle activity in women according to Pilates proficiency",
+   "title_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T04:38:05.803929+00:00",
+   "url": "https://doi.org/10.3389/fphys.2024.1435671",
+   "venue": "Frontiers in Physiology",
+   "venue_en": "",
+   "year": 2024
+  },
+  {
    "authors": "Hee-Jeong Kim, Jung-Ha Sung, Jae-Kyun Ryu, H. Jung, Junsig Wang",
    "created_at": "2026-11-28T03:23:29.690444+00:00",
    "degree": "",
@@ -464,6 +807,60 @@
    "updated_at": "2026-11-28T03:51:27.29392+00:00",
    "url": "https://doi.org/10.3390/healthcare12232447",
    "venue": "Healthcare",
+   "venue_en": "",
+   "year": 2024
+  },
+  {
+   "authors": "Ming Li, Youngsuk Kim, Weishuai Guo, Penglei Fan, Junsig Wang, Sukwon Kim",
+   "created_at": "2026-11-30T04:38:06.507214+00:00",
+   "degree": "",
+   "doi": "10.1055/a-2351-8735",
+   "event_date": null,
+   "hidden": false,
+   "id": "584da3e3-38df-40fe-8941-15d70cdf70d6",
+   "key": "doi:10.1055/a-2351-8735",
+   "location": "",
+   "member_ids": [
+    "20052a2c-f370-44f6-a7bd-31a82c5c342d"
+   ],
+   "patent_no": "",
+   "patent_status": "",
+   "presentation": "",
+   "pub_type": "journal",
+   "source": "auto",
+   "title": "Effects of Conditioning Contractions on Lower-Body Explosive Force Post-Static Stretching",
+   "title_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T04:38:06.507214+00:00",
+   "url": "https://doi.org/10.1055/a-2351-8735",
+   "venue": "International Journal of Sports Medicine",
+   "venue_en": "",
+   "year": 2024
+  },
+  {
+   "authors": "Maolin Dong, Junsig Wang, Weishuai Guo, Youngsuk Kim, Bairan Li, Sukwon Kim",
+   "created_at": "2026-11-30T04:38:08.559224+00:00",
+   "degree": "",
+   "doi": "10.62617/mcb363",
+   "event_date": null,
+   "hidden": false,
+   "id": "fec85ee9-7abb-4a61-9215-23ebc83c7bd6",
+   "key": "doi:10.62617/mcb363",
+   "location": "",
+   "member_ids": [
+    "20052a2c-f370-44f6-a7bd-31a82c5c342d"
+   ],
+   "patent_no": "",
+   "patent_status": "",
+   "presentation": "",
+   "pub_type": "journal",
+   "source": "auto",
+   "title": "Temporal Analysis of Cellular and Molecular Response-Driven Ground Reaction Forces in Predicting Volleyball Spike Jump Height: Insight for Optimizing Spike Jump Performance",
+   "title_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T04:38:08.559224+00:00",
+   "url": "https://doi.org/10.62617/mcb363",
+   "venue": "Molecular & cellular biomechanics",
    "venue_en": "",
    "year": 2024
   },
@@ -1134,9 +1531,9 @@
    "title": "Carrying asymmetric loads during different walking conditions",
    "title_en": "",
    "tr_hash": null,
-   "updated_at": "2026-11-28T03:51:27.29392+00:00",
+   "updated_at": "2026-11-30T04:38:05.089427+00:00",
    "url": "https://doi.org/10.31274/ETD-180810-5661",
-   "venue": "",
+   "venue": "Iowa State University Digital Repository (Iowa State University)",
    "venue_en": "",
    "year": 2016
   }
