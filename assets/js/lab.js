@@ -459,7 +459,7 @@
   }
   function oaCandHTML(c) {
     const recent = (c.recent || []).map((w) => `${w.y || ''} ${w.t || ''}`.trim()).join(' / ');
-    return `<strong>${esc(c.name || '')} · 논문 ${esc(c.works || 0)}편</strong><span>${esc(c.inst || '소속 정보 없음')}${recent ? ' — ' + esc(recent) : ''}</span>`;
+    return `<strong>${esc(c.name || '')} · 논문 ${esc(c.works || 0)}편${c.note ? ` <em class="oa-note">✓ ${esc(c.note)}</em>` : ''}</strong><span>${esc(c.inst || '소속 정보 없음')}${recent ? ' — ' + esc(recent) : ''}</span>`;
   }
   function attachOpenAlex(form, member) {
     const inp = form.elements.openalex;
