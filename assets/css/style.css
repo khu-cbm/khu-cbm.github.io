@@ -475,3 +475,12 @@ h1, h2, h3 { text-wrap: balance; }
 .brand-en { overflow: visible; text-overflow: clip; }
 @media (max-width: 640px) { .brand-en { max-width: none; } .brand-en, .brand-dept { overflow: hidden; text-overflow: ellipsis; } }
 .join-contact { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-weight: 600; color: var(--ink); }
+
+/* 관리자: OpenAlex 후보 확인 */
+.oa-card { padding: 14px 16px; margin-bottom: 10px; }
+.oa-head { margin-bottom: 8px; }
+.oa-cand { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px dashed var(--line); }
+.oa-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.oa-info strong { font-size: .9rem; } .oa-info span { font-size: .8rem; color: var(--ink-2); }
+.oa-btns { display: flex; gap: 6px; flex: 0 0 auto; }
+@media (max-width: 640px) { .oa-cand { flex-direction: column; align-items: stretch; } }

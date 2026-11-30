@@ -15,6 +15,7 @@ jobs:
       SUPABASE_URL: https://rilbtpeuziblxkrotvok.supabase.co
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       S2_API_KEY: ${{ secrets.S2_API_KEY }}
+      OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""구성원의 ORCID / Semantic Scholar ID로 논문을 모아 Supabase publications 표에 반영합니다.
+"""구성원의 ORCID / Semantic Scholar / OpenAlex ID로 논문을 모아 Supabase publications 표에 반영합니다.
 
 - 구성원이 직접 등록한 논문(source=manual)은 건드리지 않고, 같은 논문이면 연구실 저자만 합칩니다.
 - 관리자가 숨긴 논문(hidden)은 계속 숨긴 채로 둡니다 (다시 나타나지 않음).
 - 구성원별 연도 제한: 관리자 페이지의 '논문 표시 시작/끝 연도'.
 - API가 일시적으로 실패하면 그 구성원의 기존 자동 논문은 그대로 둡니다.
+- OpenAlex(키: OPENALEX_API_KEY): ORCID가 있으면 OpenAlex 저자를 자동 연결하고,
+  없으면 영문 이름·소속(경희대)으로 후보를 찾아 관리자 페이지에 보여 줍니다(관리자가 "맞음"을 눌러야 연결).
 """
 import html
 import os
@@ -19,6 +21,9 @@ import supa
 UA = {"User-Agent": "lab-website-publication-bot (GitHub Actions)"}
 S2_KEY = os.environ.get("S2_API_KEY", "").strip()
 MAX_AUTHORS = 10
+OA_KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
+OA = "https://api.openalex.org"
+OA_INSTITUTION = "Kyung Hee University"
 
 
 def http_get(url, params=None, headers=None, tries=4):
@@ -160,6 +165,109 @@ def enrich_authors(pubs):
         time.sleep(1)
 
 
+# ---------------------------------------------------------------- OpenAlex
+def oa_get(path, params=None):
+    p = dict(params or {})
+    p["api_key"] = OA_KEY
+    return http_get(OA + path, params=p)
+
+
+def oa_short(v):
+    m = re.search(r"\b(A\d{5,})\b", v or "", re.I)
+    return m.group(1).upper() if m else ""
+
+
+# 논문이 아닌 것·중복되는 사본은 건너뜀
+OA_SKIP = {"preprint", "paratext", "erratum", "editorial", "letter", "peer-review", "dataset", "other",
+           "supplementary-materials", "retraction", "libguides", "standard", "grant", "report", "review-comment"}
+
+
+def fetch_openalex(author_id):
+    pubs, cursor = [], "*"
+    while cursor:
+        d = oa_get("/works", {"filter": f"author.id:{author_id}", "per_page": 100, "cursor": cursor,
+                              "select": "id,display_name,publication_year,doi,type,primary_location,authorships"})
+        res = d.get("results") or []
+        for w in res:
+            t = (w.get("type") or "").lower()
+            if t in OA_SKIP:
+                continue
+            loc = w.get("primary_location") or {}
+            src = loc.get("source") or {}
+            stype = (src.get("type") or "").lower()
+            doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", w.get("doi") or "", flags=re.I).strip()
+            if stype == "repository" and t != "dissertation" and not doi:
+                continue                    # 기관 저장소 사본 (원 논문과 중복)
+            title = clean_title(w.get("display_name"))
+            if not title:
+                continue
+            venue = src.get("display_name") or ""
+            ptype = "thesis" if t == "dissertation" else ("conference" if stype == "conference" else
+                                                           ("journal" if stype == "journal" else guess_type("", venue)))
+            pubs.append({"title": title, "venue": venue, "year": w.get("publication_year"), "doi": doi,
+                         "authors": fmt_authors([(a.get("author") or {}).get("display_name") for a in w.get("authorships") or []]),
+                         "url": f"https://doi.org/{doi}" if doi else (loc.get("landing_page_url") or ""),
+                         "pub_type": ptype})
+        cursor = (d.get("meta") or {}).get("next_cursor") if res else None
+        time.sleep(0.2)
+    return pubs
+
+
+def oa_institution():
+    try:
+        d = oa_get("/institutions", {"search": OA_INSTITUTION, "per_page": 1, "select": "id,display_name"})
+        r = (d.get("results") or [{}])[0]
+        return (r.get("id") or "").rsplit("/", 1)[-1]
+    except Exception as e:  # noqa: BLE001
+        print(f"[경고] OpenAlex 기관 찾기 실패: {e}", file=sys.stderr)
+        return ""
+
+
+def oa_link_and_candidates(members):
+    """ORCID로 OpenAlex 저자를 자동 연결하고, ORCID가 없으면 후보를 찾아 저장합니다."""
+    inst = None
+    for m in members:
+        cur = oa_short(m.get("openalex"))
+        if cur:
+            if m.get("openalex_candidates"):
+                supa.update("members", m["id"], {"openalex_candidates": []})
+            continue
+        orcid = (m.get("orcid") or "").strip()
+        try:
+            if orcid:
+                d = oa_get(f"/authors/orcid:{orcid}", {"select": "id,display_name"})
+                aid = (d.get("id") or "").rsplit("/", 1)[-1]
+                if aid:
+                    supa.update("members", m["id"], {"openalex": aid, "openalex_candidates": []})
+                    m["openalex"] = aid
+                    print(f"{m.get('name')}: ORCID로 OpenAlex 저자 연결 ({aid})")
+                continue
+            name = (m.get("name_en") or "").strip()
+            if not name:
+                continue
+            if inst is None:
+                inst = oa_institution()
+            params = {"search": name, "per_page": 5, "select": "id,display_name,works_count,last_known_institutions"}
+            if inst:
+                params["filter"] = f"affiliations.institution.id:{inst}"
+            rejected = set(m.get("openalex_rejected") or [])
+            cands = []
+            for a in (oa_get("/authors", params).get("results") or []):
+                aid = (a.get("id") or "").rsplit("/", 1)[-1]
+                if not aid or aid in rejected or not a.get("works_count"):
+                    continue
+                ws = oa_get("/works", {"filter": f"author.id:{aid}", "sort": "publication_year:desc", "per_page": 3,
+                                       "select": "display_name,publication_year"}).get("results") or []
+                cands.append({"id": aid, "name": a.get("display_name") or "", "works": a.get("works_count") or 0,
+                              "inst": ", ".join(i.get("display_name") or "" for i in (a.get("last_known_institutions") or [])[:2]),
+                              "recent": [{"t": clean_title(w.get("display_name"))[:120], "y": w.get("publication_year")} for w in ws]})
+            if cands != (m.get("openalex_candidates") or []):
+                supa.update("members", m["id"], {"openalex_candidates": cands})
+                print(f"{m.get('name')}: OpenAlex 후보 {len(cands)}명 (관리자 확인 필요)")
+        except Exception as e:  # noqa: BLE001
+            print(f"[경고] {m.get('name')} OpenAlex 연결/후보 찾기 실패: {e}", file=sys.stderr)
+
+
 # ---------------------------------------------------------------- merge
 def db_key(doi, title):
     """DB 트리거(publications_guard)와 같은 규칙으로 중복 확인 키를 만듭니다."""
@@ -177,16 +285,21 @@ def in_range(pub, member):
 
 def main():
     supa.require()
-    members = supa.get("members", "select=id,name,orcid,semantic_scholar,pub_from,pub_until")
+    members = supa.get("members", "select=id,name,name_en,orcid,semantic_scholar,openalex,openalex_candidates,openalex_rejected,pub_from,pub_until")
+    if OA_KEY:
+        oa_link_and_candidates(members)
+    else:
+        print("OPENALEX_API_KEY가 없어 OpenAlex는 건너뜁니다.")
     existing = supa.get("publications", "select=*")
     by_key = {p["key"]: p for p in existing}
     by_title = {f"t:{norm_title(p['title'])}": p for p in existing}
 
-    found, failed, fetched_ok = {}, set(), set()
+    found, failed, fetched_ok, title_alias = {}, set(), set(), {}
     for m in members:
         orcid = (m.get("orcid") or "").strip()
         s2 = str(m.get("semantic_scholar") or "").strip()
-        if not orcid and not s2:
+        oa = oa_short(m.get("openalex")) if OA_KEY else ""
+        if not orcid and not s2 and not oa:
             continue
         got = []
         try:
@@ -194,6 +307,8 @@ def main():
                 got += fetch_orcid(orcid)
             if s2:
                 got += fetch_s2(s2)
+            if oa:
+                got += fetch_openalex(oa)
             print(f"{m.get('name')}: {len(got)}건")
             fetched_ok.add(m["id"])
         except Exception as e:  # noqa: BLE001
@@ -204,6 +319,13 @@ def main():
             if not in_range(p, m):
                 continue
             k = db_key(p.get("doi"), p.get("title"))
+            tk = f"t:{norm_title(p.get('title'))}"
+            if k.startswith("doi:") and tk in found and k not in found:
+                found[k] = found.pop(tk)          # 같은 논문의 DOI 없는 사본과 합침
+            elif not k.startswith("doi:") and tk in title_alias:
+                k = title_alias[tk]
+            if k.startswith("doi:"):
+                title_alias[tk] = k
             cur = found.setdefault(k, {"title": "", "authors": "", "venue": "", "year": None, "doi": "", "url": "", "member_ids": [], "pub_type": ""})
             for f in ("title", "authors", "venue", "year", "doi", "url", "pub_type"):
                 if p.get(f) and not cur.get(f):

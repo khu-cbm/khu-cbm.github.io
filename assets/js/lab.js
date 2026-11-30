@@ -380,6 +380,7 @@
     { section: '논문 자동 수집' , note: '등록해 두면 매주 논문이 자동으로 추가됩니다.' },
     { name: 'orcid', label: 'ORCID', placeholder: '0000-0002-1825-0097', help: '모르면 영문 이름을 적고 "찾기"를 누르세요. 없으면 orcid.org 에서 무료로 만들 수 있습니다.' },
     { name: 'semantic_scholar', label: 'Semantic Scholar 저자 ID (선택)', placeholder: '숫자 또는 저자 페이지 주소', help: '"찾기"로 고르면 ORCID에 없는 논문까지 가져옵니다.' },
+    { name: 'openalex', label: 'OpenAlex 저자 ID (선택)', placeholder: 'A5012345678 또는 openalex.org 주소', help: 'ORCID가 없어도 됩니다. 매주 영문 이름·소속으로 후보를 찾아 여기 아래에 보여 줍니다. 본인을 고르고 저장하세요.' },
     { name: 'homepage', label: '개인 홈페이지 (선택)', placeholder: 'https://' },
     { section: '학위 · 학위논문', note: '직위를 바꾸면 학위가 자동으로 채워집니다(예: 석사과정·석사수료 → 연구원·졸업생이면 석사, 박사과정·박사수료 → 연구원·졸업생이면 박사). 다르면 직접 고르세요. 학위(석사·박사)와 학위논문 제목을 넣으면 논문 페이지 Thesis와 구성원 카드에 표시됩니다.' },
     { name: 'degree', label: '학위', type: 'select', options: DEGREES.map((d) => d[0]), empty: '선택 안 함' },
@@ -407,6 +408,12 @@
     let s2 = (v.semantic_scholar || '').trim().replace(/\/+$/, '');
     if (s2) { const m = s2.match(/(\d+)$/); if (!m) throw new Error('Semantic Scholar 저자 ID는 숫자입니다.'); s2 = m[1]; }
     out.semantic_scholar = s2;
+    if ('openalex' in v) {
+      const oa = (v.openalex || '').trim();
+      const om = oa.match(/\b(A\d{5,})\b/i);
+      if (oa && !om) throw new Error('OpenAlex 저자 ID는 A로 시작하는 번호입니다 (예: A5012345678).');
+      out.openalex = om ? om[1].toUpperCase() : '';
+    }
     for (const k of ['scholar_url', 'homepage']) {
       if (v[k] && !safeUrl(v[k])) throw new Error('주소는 http:// 또는 https:// 로 시작해야 합니다.');
       out[k] = v[k] || '';
@@ -445,7 +452,31 @@
     } catch (e) { return null; }
   }
 
-  function attachIdFinders(form) {
+  // OpenAlex: 매주 자동 업데이트가 찾아 둔 후보를 칸 아래에 보여 줌 (고르면 칸이 채워짐)
+  function oaCandidates(m) {
+    const rej = new Set((m && m.openalex_rejected) || []);
+    return ((m && m.openalex_candidates) || []).filter((c) => c && c.id && !rej.has(c.id));
+  }
+  function oaCandHTML(c) {
+    const recent = (c.recent || []).map((w) => `${w.y || ''} ${w.t || ''}`.trim()).join(' / ');
+    return `<strong>${esc(c.name || '')} · 논문 ${esc(c.works || 0)}편</strong><span>${esc(c.inst || '소속 정보 없음')}${recent ? ' — ' + esc(recent) : ''}</span>`;
+  }
+  function attachOpenAlex(form, member) {
+    const inp = form.elements.openalex;
+    const list = oaCandidates(member);
+    if (!inp || !list.length || inp.value.trim()) return;
+    const panel = document.createElement('div');
+    panel.className = 'finder';
+    panel.innerHTML = `<p class="small muted">자동으로 찾은 후보입니다. 본인이면 누르세요 (소속·논문으로 확인):</p>` +
+      list.map((c, i) => `<button type="button" class="finder-item" data-i="${i}">${oaCandHTML(c)}</button>`).join('');
+    inp.closest('.field').appendChild(panel);
+    $$('.finder-item', panel).forEach((b) => b.addEventListener('click', () => {
+      inp.value = list[+b.dataset.i].id; panel.hidden = true; toast('OpenAlex ID를 채웠습니다. 저장을 눌러 주세요.', 'ok');
+    }));
+  }
+
+  function attachIdFinders(form, member) {
+    attachOpenAlex(form, member);
     autoCap(form.elements.name_en);
     const add = (fieldName, label, search) => {
       const inp = form.elements[fieldName];
@@ -504,10 +535,10 @@
     openModal(member && member.id ? `${member.name} 정보 수정` : '구성원 추가', formHTML(memberFields(admin), member || { position: '석사과정' }),
       async (form) => { await saveMember(form, member, admin); toast('저장했습니다.', 'ok'); if (after) after(); },
       admin && member && member.id ? {
-        onOpen: (f) => { attachIdFinders(f); wireDegree(f); },
+        onOpen: (f) => { attachIdFinders(f, member); wireDegree(f); },
         danger: { label: '구성원 삭제', confirm: `${member.name} 님을 홈페이지에서 완전히 삭제할까요? (계정은 남습니다)`,
           action: async () => { const r = await sb.from('members').delete().eq('id', member.id); if (r.error) throw r.error; toast('삭제했습니다.'); if (after) after(); } },
-      } : { onOpen: (f) => { attachIdFinders(f); wireDegree(f); } });
+      } : { onOpen: (f) => { attachIdFinders(f, member); wireDegree(f); } });
   }
 
   // 직위를 바꾸면 학위·졸업 연도를 자동으로 채움 (학위를 손으로 고른 뒤에는 건드리지 않음)
@@ -1539,7 +1570,7 @@
         </form></section>`;
     bindPhotoPreview(root);
     const f = $('#my-form');
-    attachIdFinders(f);
+    attachIdFinders(f, m);
     wireDegree(f);
     if (f.elements.orcid && !f.elements.orcid.value.trim()) {
       orcidByEmail(Auth.session.user.email).then((hit) => {
@@ -1633,6 +1664,16 @@
           <td class="actions"><button class="btn btn-sm btn-ghost" data-edit-member="${m.id}">수정</button></td></tr>`; }).join('')}
         </tbody></table></div>
       </section>
+      ${(() => {
+        const need = members.filter((m) => !m.openalex && oaCandidates(m).length).sort(rankSort);
+        if (!need.length) return '';
+        return `<section class="section"><h2 class="section-title">OpenAlex 연결 확인 <span class="count">${need.length}</span></h2>
+        <p class="hint">ORCID가 없는 구성원을 영문 이름·소속으로 찾은 후보입니다. 맞는 사람을 고르면 다음 자동 업데이트(매주 월요일)부터 논문이 들어옵니다. 동명이인이면 "아님"을 누르세요.</p>
+        ${need.map((m) => `<div class="card oa-card"><div class="oa-head"><strong>${esc(m.name)}</strong> <span class="muted small">${esc(m.name_en || '')} · ${esc(posLabel(m.position))}</span></div>
+          ${oaCandidates(m).map((c) => `<div class="oa-cand"><div class="oa-info">${oaCandHTML(c)} <a class="small" href="https://openalex.org/authors/${esc(c.id)}" target="_blank" rel="noopener">OpenAlex에서 보기</a></div>
+            <div class="oa-btns"><button class="btn btn-sm btn-primary" data-oa-ok="${esc(m.id)}" data-oa="${esc(c.id)}">맞음</button><button class="btn btn-sm btn-ghost" data-oa-no="${esc(m.id)}" data-oa="${esc(c.id)}">아님</button></div></div>`).join('')}
+        </div>`).join('')}</section>`;
+      })()}
       <section class="section"><h2 class="section-title">연구실 연락처</h2>
         <p class="hint">홈 화면과 맨 아래에 표시되는 연락처입니다. 저장하면 바로 바뀝니다.</p>
         <form id="contact-form" class="card form-card form-grid">
@@ -1682,6 +1723,15 @@
         }
       }
       if (id === Auth.uid()) { await refreshAuth(); renderAuthNav(); }
+      reload();
+    }));
+    $$('[data-oa-ok], [data-oa-no]', root).forEach((b) => b.addEventListener('click', async () => {
+      const ok = 'oaOk' in b.dataset;
+      const m = members.find((x) => x.id === (b.dataset.oaOk || b.dataset.oaNo));
+      const patch = ok ? { openalex: b.dataset.oa } : { openalex_rejected: [...new Set([...(m.openalex_rejected || []), b.dataset.oa])] };
+      const r = await sb.from('members').update(patch).eq('id', m.id);
+      if (r.error) { toast(errMsg(r.error), 'err'); return; }
+      toast(ok ? `${m.name} 님을 연결했습니다. 다음 자동 업데이트부터 논문이 들어옵니다.` : '후보에서 뺐습니다.', 'ok');
       reload();
     }));
     $$('[data-visible]', root).forEach((c) => c.addEventListener('change', async () => {
