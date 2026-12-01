@@ -124,12 +124,13 @@
    "joined": "",
    "name": "성정하",
    "name_en": "Jung-ha Sung",
-   "openalex": "",
+   "openalex": "A5059048748",
    "openalex_candidates": [
     {
      "id": "A5059048748",
      "inst": "Kyung Hee University",
      "name": "Jung-Ha Sung",
+     "note": "연구실 논문 공저 4편",
      "recent": [
       {
        "t": "The effects of shoulder abduction angle and elastic band resistance on shoulder muscle activity during external rotation",
@@ -161,7 +162,7 @@
    "thesis": "",
    "thesis_en": "",
    "tr_hash": null,
-   "updated_at": "2026-11-30T04:38:02.621673+00:00",
+   "updated_at": "2026-11-30T04:41:55.652769+00:00",
    "visible": true
   },
   {
@@ -181,29 +182,10 @@
    "name": "전성환",
    "name_en": "Sung-hwan Jeon",
    "openalex": "",
-   "openalex_candidates": [
-    {
-     "id": "A5100746890",
-     "inst": "Chonnam National University, Northwestern University",
-     "name": "Seong-Jin Park",
-     "recent": [
-      {
-       "t": "System-level evaluation of high-efficiency tandem and bifacial PV modules for space-constrained buildings",
-       "y": 2026
-      },
-      {
-       "t": "Modification of hydrogen-related bonding and asymmetric charge-loss behavior in Si-rich SiNx films under N2 plasma expos",
-       "y": 2026
-      },
-      {
-       "t": "Effects of Flap Management and Membrane Fixation on Augmented Ridge Dimensions in Guided Bone Regeneration: A Preclinica",
-       "y": 2026
-      }
-     ],
-     "works": 327
-    }
+   "openalex_candidates": [],
+   "openalex_rejected": [
+    "A5100746890"
    ],
-   "openalex_rejected": [],
    "orcid": "",
    "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/ce2e4265-229d-4930-9ace-f3685e1e412d/profile-1795850528256-pl34t.jpg",
    "position": "석사과정",
@@ -217,159 +199,7 @@
    "thesis": "",
    "thesis_en": "",
    "tr_hash": "a34fe6f9847e8ed3af5db7e59cd42b8dfe19866be04f6deda8f0e3adcd50f75c",
-   "updated_at": "2026-11-30T04:37:27.80552+00:00",
-   "visible": true
-  },
-  {
-   "bio": "",
-   "bio_en": "",
-   "created_at": "2026-11-28T06:49:41.254638+00:00",
-   "current_position": "",
-   "current_position_en": "",
-   "degree": "",
-   "education": "",
-   "education_en": "",
-   "email": "heejeong@khu.ac.kr",
-   "grad_year": "",
-   "homepage": "",
-   "id": "1ded7648-5bb1-4d12-86c9-760632b0682d",
-   "joined": "",
-   "name": "김희정",
-   "name_en": "Heejeong Kim",
-   "openalex": "",
-   "openalex_candidates": [
-    {
-     "id": "A5107860388",
-     "inst": "Pusan National University Hospital, Pusan National University",
-     "name": "Hee-Jeong Kim",
-     "recent": [
-      {
-       "t": "Intensive vs Conventional Blood Pressure Lowering After Endovascular Thrombectomy in Acute Ischemic Stroke: The OPTIMAL-",
-       "y": 2023
-      },
-      {
-       "t": "An Evaluation of the Appropriateness of Platelet Transfusion and Transfusion Effects of Platelet Products",
-       "y": 2023
-      },
-      {
-       "t": "Age-Specific Reference Values of Anti-Müllerian Hormone in Korean Women with Normal Menstruation: Time Trend and Clinica",
-       "y": 2021
-      }
-     ],
-     "works": 41
-    },
-    {
-     "id": "A5100688810",
-     "inst": "Sungkyunkwan University",
-     "name": "Heejeong Kim",
-     "recent": [
-      {
-       "t": "Developmentally Guided Differentiation of Ventral Midbrain Dopaminergic Cells Validated in Proteopathy‐Based Parkinson's",
-       "y": 2026
-      },
-      {
-       "t": "Accelerated iterative image reconstruction in computed tomography using Dykstra-like splitting",
-       "y": 2025
-      },
-      {
-       "t": "AIMP2 accumulation in brain leads to cognitive deficits and blood secretion in Parkinson’s disease",
-       "y": 2024
-      }
-     ],
-     "works": 36
-    },
-    {
-     "id": "A5110575967",
-     "inst": "Baekseok University",
-     "name": "Hee-Jeong Kim",
-     "recent": [
-      {
-       "t": "Validity evaluation of a mock examination including multimedia-assisted items for the Korean Nursing Licensing Examinati",
-       "y": 2026
-      },
-      {
-       "t": "Impact of Resilience, Emotional Exhaustion, and Communication Competency on Organizational Commitment Among Nurses in a ",
-       "y": 2025
-      },
-      {
-       "t": "Changes in Acromion Height, Craniovertebral Angle and Muscle Tone after Strengthening, Self-Stretching, and Mixed Exerci",
-       "y": 2025
-      }
-     ],
-     "works": 41
-    }
-   ],
-   "openalex_rejected": [],
-   "orcid": "",
-   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/d9e92ae0-151c-4993-9a03-851cf71feebf/profile-1796009786372-3ao8d.jpg",
-   "position": "박사수료",
-   "pub_from": null,
-   "pub_until": null,
-   "research": "",
-   "scholar_url": "",
-   "semantic_scholar": "",
-   "slug": "m-b0459c2c",
-   "sort_order": 20,
-   "thesis": "",
-   "thesis_en": "",
-   "tr_hash": null,
-   "updated_at": "2026-11-30T04:38:00.952275+00:00",
-   "visible": true
-  },
-  {
-   "bio": "",
-   "bio_en": "",
-   "created_at": "2026-11-28T03:43:53.947755+00:00",
-   "current_position": "",
-   "current_position_en": "",
-   "degree": "",
-   "education": "",
-   "education_en": "",
-   "email": "sml07101@khu.ac.kr",
-   "grad_year": "",
-   "homepage": "",
-   "id": "f9601d7f-a7bf-4f64-8fe9-71057bcf6123",
-   "joined": "",
-   "name": "이현수",
-   "name_en": "Hyunsoo Lee",
-   "openalex": "",
-   "openalex_candidates": [
-    {
-     "id": "A5102003555",
-     "inst": "Hanyang University",
-     "name": "Hyun‐Soo Lee",
-     "recent": [
-      {
-       "t": "A Moderated Mediation Model of Coaching Experience, Succession Readiness, and Willingness in Family Business Succession ",
-       "y": 2025
-      },
-      {
-       "t": "Ownership Structure and Corporate Performance : Evidence from Family-Owned and PEF-Invested Firms on the Korea Exchange",
-       "y": 2025
-      },
-      {
-       "t": "The Impact of Perceived Organizational Culture Types on Job Satisfaction among Corporate R&D Employees: The Mediating Ef",
-       "y": 2025
-      }
-     ],
-     "works": 269
-    }
-   ],
-   "openalex_rejected": [],
-   "orcid": "",
-   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/d9e92ae0-151c-4993-9a03-851cf71feebf/profile-1796010050716-6fba2.jpg",
-   "position": "석사과정",
-   "pub_from": null,
-   "pub_until": null,
-   "research": "",
-   "scholar_url": "",
-   "semantic_scholar": "",
-   "slug": "m-92c23aa5",
-   "sort_order": 20,
-   "thesis": "",
-   "thesis_en": "",
-   "tr_hash": null,
-   "updated_at": "2026-11-30T04:37:26.107722+00:00",
+   "updated_at": "2026-11-30T04:41:56.976859+00:00",
    "visible": true
   },
   {
@@ -400,11 +230,122 @@
    "scholar_url": "",
    "semantic_scholar": "",
    "slug": "m-de9f53a6",
+   "sort_order": 20,
+   "thesis": "",
+   "thesis_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T04:49:37.342688+00:00",
+   "visible": true
+  },
+  {
+   "bio": "",
+   "bio_en": "",
+   "created_at": "2026-11-28T06:49:41.254638+00:00",
+   "current_position": "",
+   "current_position_en": "",
+   "degree": "",
+   "education": "",
+   "education_en": "",
+   "email": "heejeong@khu.ac.kr",
+   "grad_year": "",
+   "homepage": "",
+   "id": "1ded7648-5bb1-4d12-86c9-760632b0682d",
+   "joined": "",
+   "name": "김희정",
+   "name_en": "Heejeong Kim",
+   "openalex": "",
+   "openalex_candidates": [],
+   "openalex_rejected": [
+    "A5107860388",
+    "A5100688810",
+    "A5110575967"
+   ],
+   "orcid": "",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/d9e92ae0-151c-4993-9a03-851cf71feebf/profile-1796009786372-3ao8d.jpg",
+   "position": "박사수료",
+   "pub_from": null,
+   "pub_until": null,
+   "research": "",
+   "scholar_url": "",
+   "semantic_scholar": "",
+   "slug": "m-b0459c2c",
+   "sort_order": 20,
+   "thesis": "",
+   "thesis_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T04:41:59.513847+00:00",
+   "visible": true
+  },
+  {
+   "bio": "",
+   "bio_en": "",
+   "created_at": "2026-11-28T03:43:53.947755+00:00",
+   "current_position": "",
+   "current_position_en": "",
+   "degree": "",
+   "education": "",
+   "education_en": "",
+   "email": "sml07101@khu.ac.kr",
+   "grad_year": "",
+   "homepage": "",
+   "id": "f9601d7f-a7bf-4f64-8fe9-71057bcf6123",
+   "joined": "",
+   "name": "이현수",
+   "name_en": "Hyunsoo Lee",
+   "openalex": "",
+   "openalex_candidates": [],
+   "openalex_rejected": [
+    "A5102003555"
+   ],
+   "orcid": "",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/d9e92ae0-151c-4993-9a03-851cf71feebf/profile-1796010050716-6fba2.jpg",
+   "position": "석사과정",
+   "pub_from": null,
+   "pub_until": null,
+   "research": "",
+   "scholar_url": "",
+   "semantic_scholar": "",
+   "slug": "m-92c23aa5",
+   "sort_order": 30,
+   "thesis": "",
+   "thesis_en": "",
+   "tr_hash": null,
+   "updated_at": "2026-11-30T04:49:37.482906+00:00",
+   "visible": true
+  },
+  {
+   "bio": "",
+   "bio_en": "",
+   "created_at": "2026-11-30T05:24:31.849745+00:00",
+   "current_position": "",
+   "current_position_en": "",
+   "degree": "",
+   "education": "",
+   "education_en": "",
+   "email": "yeya2003@gmail.com",
+   "grad_year": "",
+   "homepage": "",
+   "id": "76876fe4-d0e2-4521-a52f-45eb31cdd4b8",
+   "joined": "",
+   "name": "강예영",
+   "name_en": "Yeyoung Kang",
+   "openalex": "",
+   "openalex_candidates": [],
+   "openalex_rejected": [],
+   "orcid": "",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/562f0b27-b00e-43b0-852e-ade00acfeb26/profile-1796019100909-wo0ng.jpg",
+   "position": "학부연구생",
+   "pub_from": null,
+   "pub_until": null,
+   "research": "",
+   "scholar_url": "",
+   "semantic_scholar": "",
+   "slug": "m-5736c83a",
    "sort_order": 100,
    "thesis": "",
    "thesis_en": "",
    "tr_hash": null,
-   "updated_at": "2026-11-30T03:41:00.289287+00:00",
+   "updated_at": "2026-11-30T06:11:41.599597+00:00",
    "visible": true
   },
   {
@@ -728,33 +669,6 @@
    "venue": "Molecular & cellular biomechanics",
    "venue_en": "",
    "year": 2025
-  },
-  {
-   "authors": "Jung-Ha Sung, Geon-Tak Kim, Lee Jae-Moo, Hyun-Chu Jung, Junsig Wang",
-   "created_at": "2026-11-30T04:38:09.944676+00:00",
-   "degree": "",
-   "doi": "10.37766/inplasy2024.7.0125",
-   "event_date": null,
-   "hidden": false,
-   "id": "5f73833e-86b3-4621-9354-7d8ee53f5978",
-   "key": "doi:10.37766/inplasy2024.7.0125",
-   "location": "",
-   "member_ids": [
-    "20052a2c-f370-44f6-a7bd-31a82c5c342d"
-   ],
-   "patent_no": "",
-   "patent_status": "",
-   "presentation": "",
-   "pub_type": "journal",
-   "source": "auto",
-   "title": "Biomechanical changes following total hip replacement vs. hip resurfacing replacement during activities of daily living",
-   "title_en": "",
-   "tr_hash": null,
-   "updated_at": "2026-11-30T04:38:09.944676+00:00",
-   "url": "https://doi.org/10.37766/inplasy2024.7.0125",
-   "venue": "",
-   "venue_en": "",
-   "year": 2024
   },
   {
    "authors": "Hyun Seo Ko, Hyung-Ung Jung, Tae‐Young Park, Jong-Kook Song, Junsig Wang, Hyun Chul Jung",
