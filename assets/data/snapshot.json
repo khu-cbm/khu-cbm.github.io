@@ -270,7 +270,7 @@
    "openalex_candidates": [
     {
      "id": "A5011925668",
-     "inst": "Yonsei University",
+     "inst": "Yonsei University, Kyung Hee University",
      "name": "Juhui Kim",
      "note": "",
      "recent": [
@@ -279,15 +279,15 @@
        "y": 2026
       },
       {
-       "t": "Perceptions of the Korea-Japan Talks in the Republic of China : A View Aspiring toward the Completion of the Anti-Commun",
-       "y": 2025
+       "t": "침하 계측 자료 기반 압밀 정수 동시 추정을 위한 물리정보 신경망(PINN) 기반 역해석 기법",
+       "y": 2026
       },
       {
-       "t": "The Simplification Method of Efficiency Analysis for a Wireless Power Transfer System with Relays",
-       "y": 2022
+       "t": "Recent development trend of oncolytic viruses",
+       "y": 2025
       }
      ],
-     "works": 15
+     "works": 17
     }
    ],
    "openalex_rejected": [],
@@ -304,7 +304,7 @@
    "thesis": "",
    "thesis_en": "",
    "tr_hash": null,
-   "updated_at": "2026-12-07T00:11:25.992058+00:00",
+   "updated_at": "2026-12-14T07:50:17.453354+00:00",
    "visible": true
   },
   {
@@ -496,7 +496,8 @@
    "location": "",
    "member_ids": [
     "1ded7648-5bb1-4d12-86c9-760632b0682d",
-    "20052a2c-f370-44f6-a7bd-31a82c5c342d"
+    "20052a2c-f370-44f6-a7bd-31a82c5c342d",
+    "c2191772-7d2d-4255-91a7-8039513c07ba"
    ],
    "patent_no": "",
    "patent_status": "",
@@ -506,7 +507,7 @@
    "title": "Effect of Reformer Spring Configurations on Trunk and Lower-Limb Muscle Activity in Novice and Experienced Pilates Practitioners",
    "title_en": "",
    "tr_hash": null,
-   "updated_at": "2026-11-28T06:53:48.715965+00:00",
+   "updated_at": "2026-12-14T07:50:18.29811+00:00",
    "url": "",
    "venue": "2026 International Symposium on Sports Science and Innovation",
    "venue_en": "",
