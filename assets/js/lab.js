@@ -840,7 +840,17 @@
 
   // 홈 -------------------------------------------------------------
   pages.home = async function () {
-    const [pubs, members, gallery] = await Promise.all([load('publications'), load('members'), load('gallery')]);
+    const [pubs, members, gallery, pageRows] = await Promise.all([load('publications'), load('members'), load('gallery'), load('site_pages').catch(() => [])]);
+    // 첫 화면 영상: 소리 없이 자동 재생 (브라우저는 음소거일 때만 자동 재생을 허용)
+    const vurl = ((pageRows.find((x) => x.key === 'home_video') || {}).body || '').trim();
+    const vid = youtubeId(vurl);
+    if (vid && $('#home-video')) {
+      const q = new URLSearchParams({ autoplay: '1', mute: '1', playsinline: '1', rel: '0', modestbranding: '1' });
+      const st = youtubeStart(vurl);
+      if (st) q.set('start', String(st));
+      $('#home-video').innerHTML = `<div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${esc(vid)}?${q}" title="${esc(tr('연구실 소개 영상', 'Lab introduction video'))}" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+      $('#home-video').hidden = false;
+    }
     const mm = Object.fromEntries(members.map((m) => [m.id, m]));
     const pubBox = $('#home-pubs');
     const recent = sortPubs(pubs.filter((p) => !p.hidden)).slice(0, 5);
@@ -1696,6 +1706,12 @@
           <div class="form-actions wide"><span class="spacer"></span><button class="btn btn-primary" type="submit">연락처 저장</button></div>
         </form>
       </section>
+      <section class="section"><h2 class="section-title">첫 화면 영상</h2>
+        <form id="home-video-form" class="card form-card form-grid">
+          ${fieldHTML({ name: 'home_video', label: 'YouTube 링크', wide: true, placeholder: 'https://youtu.be/… (시작 시각은 ?t=70 처럼)', help: '홈 화면 맨 위에 소리 없이 자동 재생됩니다(브라우저 정책상 자동 재생은 음소거만 가능 — 방문자가 소리를 켤 수 있음). 비우고 저장하면 영상이 사라집니다.' }, pv('home_video', ''))}
+          <div class="form-actions wide"><span class="spacer"></span><button class="btn btn-primary" type="submit">영상 저장</button></div>
+        </form>
+      </section>
       <section class="section"><h2 class="section-title">영어 자동 번역</h2>
         <div class="card form-card"><p class="help">글을 저장하면 자동으로 영어 번역이 만들어집니다(EN 화면용). 예전 글이나 번역이 빠진 글을 한꺼번에 번역하려면 누르세요. 이미 번역된 글과 직접 쓴 영어는 건너뜁니다.</p>
           <button class="btn btn-ghost" data-translate-all>빠진 번역 모두 채우기</button> <span class="small muted" data-translate-status></span></div>
@@ -1796,6 +1812,14 @@
       const r = await sb.from('site_pages').upsert(rows);
       if (r.error) return toast(errMsg(r.error), 'err');
       toast('연락처를 저장했습니다.', 'ok'); applyContact();
+    });
+    $('#home-video-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = e.target.home_video.value.trim();
+      if (url && !youtubeId(url)) return toast('YouTube 링크(youtu.be/… 또는 youtube.com/watch?v=…)를 넣어 주세요.', 'err');
+      const r = await sb.from('site_pages').upsert([{ key: 'home_video', title: '첫 화면 영상', body: url }]);
+      if (r.error) return toast(errMsg(r.error), 'err');
+      toast(url ? '첫 화면 영상을 저장했습니다.' : '첫 화면 영상을 뺐습니다.', 'ok');
     });
     $$('[data-unhide]', root).forEach((b) => b.addEventListener('click', async () => {
       const r = await sb.from('publications').update({ hidden: false }).eq('id', b.dataset.unhide);

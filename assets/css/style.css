@@ -504,3 +504,7 @@ h1, h2, h3 { text-wrap: balance; }
 #about_intro .intro-cols ul { display: block; padding-left: 18px; }
 .about-section#about_intro { margin-top: 18px; }
 .intro-head { margin-bottom: 8px; }
+
+/* 첫 화면 영상 */
+.home-video { margin-top: 20px; max-width: 860px; margin-left: auto; margin-right: auto; }
+.home-video .yt-wrap { border-radius: var(--radius); overflow: hidden; }
