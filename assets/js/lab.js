@@ -749,10 +749,9 @@
   // 연구실 소개 -------------------------------------------------------
   const ABOUT_SECTIONS = [
     { key: 'about_intro', label: '연구실 소개', en: 'About the Lab' },
-    { key: 'about_research', label: '연구 분야', en: 'Research' },
     { key: 'about_join', label: '함께할 연구원 모집', en: 'Join Us' },
   ];
-  // 연구 분야: "## 제목" 단위로 나눠 네모 카드로
+  // 연구 분야 카드 (소개 페이지에서는 뺐음 — 다시 넣으려면 ABOUT_SECTIONS에 about_research 추가)
   function researchCards(body) {
     const parts = String(body).replace(/\r/g, '').split(/^##\s+/m);
     const intro = parts.shift().trim();
