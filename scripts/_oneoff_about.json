@@ -1,0 +1,10 @@
+{
+ "about_intro": {
+  "body": "임상운동역학연구실(Clinical Biomechanics Lab)은 경희대학교 스포츠의학과·체육학과 소속 연구실입니다.\n신체 움직임의 역학적 원리를 분석해, 일상과 임상에서 마주하는 움직임의 문제를 해결합니다.\n\n질환·부상·노화로 달라지는 일상 동작을 정량적으로 측정하고, 그 변화가 낙상·통증·재손상으로 이어지는 기전을 밝힙니다.\n연구 결과가 환자와 임상가가 실제로 쓸 수 있는 평가와 중재로 이어지도록 합니다.\n\n## 연구 대상\n- 노인 및 낙상 고위험군\n- 근골격계 질환자, 수술·상해 후 재활 환자\n- 경사로·계단 등 다양한 환경에서 움직이는 일반인\n\n## 연구 방법\n- 3차원 동작 분석 (모션캡처·지면반력계)\n- 근전도(EMG) 근활성 분석\n- IMU 웨어러블 센서 실생활 측정\n- 머신러닝·딥러닝 기반 위험 예측",
+  "body_en": "The Clinical Biomechanics Lab is part of the Department of Sports Medicine and the Department of Physical Education at Kyung Hee University.\nWe analyze the mechanics of human movement to solve movement problems people face in daily life and in the clinic.\n\nWe quantify how everyday movements change with disease, injury and aging, and identify how these changes lead to falls, pain and re-injury.\nOur goal is to turn findings into assessments and interventions that patients and clinicians can actually use.\n\n## Who we study\n- Older adults and people at high risk of falls\n- People with musculoskeletal conditions and patients recovering from surgery or injury\n- Healthy adults moving on slopes, stairs and other everyday terrain\n\n## Methods\n- 3D motion analysis (motion capture, force plates)\n- Muscle activity analysis with EMG\n- Real-world measurement with IMU wearables\n- Risk prediction with machine learning and deep learning"
+ },
+ "about_join": {
+  "body": "사람의 움직임에 관심 있는 석사·박사과정생과 학부연구생을 모집합니다.\n자기소개와 관심 연구 분야를 이메일로 보내 주세요.",
+  "body_en": "We welcome M.S. and Ph.D. students and undergraduate interns interested in human movement.\nPlease send a short introduction and your research interests by email."
+ }
+}

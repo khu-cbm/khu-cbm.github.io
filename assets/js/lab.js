@@ -761,6 +761,16 @@
     }).join('')}</div>`;
   }
 
+  // 소개: 본문 + "## 소제목" 목록들을 한 카드 안에 나란히 (컴팩트)
+  function introCard(body) {
+    const parts = String(body).replace(/\r/g, '').split(/^##\s+/m);
+    const intro = parts.shift().trim();
+    return `<div class="card prose intro-card">${intro ? richText(intro) : ''}<div class="intro-cols">${parts.map((p) => {
+      const [title, ...rest] = p.split('\n');
+      return `<div><h3>${esc(title.trim())}</h3>${richText(rest.join('\n'))}</div>`;
+    }).join('')}</div></div>`;
+  }
+
   pages.about = async function () {
     const root = $('#app');
     const [rows, membersAll] = await Promise.all([load('site_pages'), load('members')]);
@@ -795,9 +805,9 @@
       const r = EN ? { title: r0.title_en || sec.en, body: (r0.body_en || '').trim() || r0.body } : r0;
       if (!r.body && !Auth.admin()) return;
       html += `<section class="section about-section" id="${sec.key}">
-        <div class="section-head"><h2 class="section-title">${esc(r.title || sec.label)}</h2>
-          ${Auth.admin() ? `<button class="btn btn-sm btn-ghost" data-edit-page="${sec.key}">수정</button>` : ''}</div>
-        ${sec.key === 'about_research' && /^##\s/m.test(r.body || '') ? researchCards(r.body) : `<div class="card prose">${r.body ? richText(r.body) : '<p class="muted">아직 내용이 없습니다. 수정 버튼으로 작성하세요.</p>'}${sec.key === 'about_join' ? joinContact : ''}</div>`}
+        ${sec.key === 'about_intro' ? (Auth.admin() ? `<div class="section-head intro-head"><span></span><button class="btn btn-sm btn-ghost" data-edit-page="${sec.key}">수정</button></div>` : '') : `<div class="section-head"><h2 class="section-title">${esc(r.title || sec.label)}</h2>
+          ${Auth.admin() ? `<button class="btn btn-sm btn-ghost" data-edit-page="${sec.key}">수정</button>` : ''}</div>`}
+        ${sec.key === 'about_research' && /^##\s/m.test(r.body || '') ? researchCards(r.body) : sec.key === 'about_intro' && /^##\s/m.test(r.body || '') ? introCard(r.body) : `<div class="card prose">${r.body ? richText(r.body) : '<p class="muted">아직 내용이 없습니다. 수정 버튼으로 작성하세요.</p>'}${sec.key === 'about_join' ? joinContact : ''}</div>`}
       </section>`;
     });
     html += `<section class="section about-section" id="equipment"><div id="equip-root"><p class="loading">장비 불러오는 중…</p></div></section>`;
