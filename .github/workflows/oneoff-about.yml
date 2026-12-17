@@ -1,0 +1,15 @@
+name: 일회용 소개 문구 교체
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: scripts } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python _oneoff_about.py
+        env:
+          SUPABASE_URL: https://rilbtpeuziblxkrotvok.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
