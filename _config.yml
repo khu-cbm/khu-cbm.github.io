@@ -8,7 +8,7 @@ university: "경희대학교 스포츠의학과 · 체육학과"
 eyebrow: "경희대학교 임상운동역학 연구실"
 eyebrow_en: "Kyung Hee University"
 university_en: "Kyung Hee University · Sports Medicine & Physical Education"
-description: "임상 현장의 문제를 인체 움직임의 역학으로 연구합니다."
+description: "생체역학적 분석을 통해 인체 움직임의 원리를 정량적으로 규명합니다."
 
 # 학교 로고 — 학교 공식 UI 파일(배경 투명 PNG 또는 SVG)을 assets/img/ 에 넣고 경로를 적습니다.
 # 비워 두면 로고 없이 글자만 표시됩니다.
@@ -32,10 +32,8 @@ baseurl: ""
 url: "https://khu-cbm.github.io"
 
 # 홈 화면 소개
-intro: |
-  임상운동역학연구실은 신체 움직임의 역학적 원리를 분석하고, 웨어러블 센서와 AI를 활용해
-  일상생활과 임상 현장에서의 낙상·상해 예방과 재활에 기여하는 연구를 합니다.
-intro_en: "The Clinical Biomechanics Lab analyzes the mechanical principles of human movement and uses wearable sensors and AI to help prevent falls and injuries and to support rehabilitation in daily life and clinical practice."
+intro: "임상운동역학연구실은 생체역학적 분석을 통해 인체 움직임의 원리를 정량적으로 규명합니다."
+intro_en: "The Clinical Biomechanics Lab quantitatively investigates the principles of human movement through biomechanical analysis."
 
 research_areas:
   - title: "임상운동역학 · 상해"
