@@ -1385,12 +1385,7 @@
   function equipModal(e, after) {
     const fields = [
       { name: 'name', label: '장비명', required: true, wide: true },
-      { name: 'category', label: '분류', type: 'select', options: CATEGORIES, required: true },
-      { name: 'model', label: '모델명' },
-      { name: 'maker', label: '제조사' },
-      { name: 'quantity', label: '수량', placeholder: '카메라 12대' },
-      { name: 'year', label: '도입 연도' },
-      { name: 'description', label: '주요 용도·설명', type: 'textarea', wide: true, rows: 3 },
+      { name: 'description', label: '설명', type: 'textarea', wide: true, rows: 3, placeholder: '한두 문장으로 간단히' },
       { name: 'link', label: '제품 사양 링크', placeholder: 'https://', wide: true },
       { name: 'photo_url', label: '사진', type: 'photo', wide: true },
     ];
@@ -1402,7 +1397,7 @@
       const v = readForm(form, fields);
       if (v.link && !safeUrl(v.link)) throw new Error('링크는 http:// 또는 https:// 로 시작해야 합니다.');
       const row = {};
-      ['name', 'category', 'model', 'maker', 'quantity', 'year', 'description', 'link'].forEach((k) => { row[k] = v[k]; });
+      ['name', 'description', 'link'].forEach((k) => { row[k] = v[k]; });
       if (v.photo_url__remove) row.photo_url = '';
       if (v.photo_url.length) row.photo_url = await uploadImage(v.photo_url[0], 'equipment', { max: 1200 });
       const res = e ? await sb.from('equipment').update(row).eq('id', e.id).select().maybeSingle()
@@ -1414,31 +1409,21 @@
   }
 
   async function renderEquipment(root) {
+    // 분류 없이 이름순으로 나열 (장비명 + 설명)
     const items = (await load('equipment')).sort((a, b) => byKo(a.name, b.name));
     let html = `<div class="section-head"><h2 class="section-title">${tr('보유 장비', 'Equipment')}</h2><div class="page-actions">` +
       (Auth.approved() ? `<button class="btn btn-sm btn-primary" data-add-equip>${tr('장비 등록', 'Add equipment')}</button>` : '') + `</div></div>`;
     if (!items.length) html += emptyBox(tr('아직 등록된 장비가 없습니다.', 'No equipment listed yet.'));
-    const cats = CATEGORIES.filter((c) => items.some((e) => e.category === c));
-    items.forEach((e) => { if (!CATEGORIES.includes(e.category) && !cats.includes(e.category)) cats.push(e.category); });
-    cats.forEach((c) => {
-      html += `<div class="equip-cat"><h3 class="equip-cat-title">${esc(EN ? CAT_EN[c] || c || 'Other' : c || '기타')}</h3><div class="grid grid-equip">`;
-      items.filter((e) => e.category === c).forEach((e) => {
-        const spec = [[tr('모델', 'Model'), e.model], [tr('제조사', 'Maker'), e.maker], [tr('수량', 'Qty'), e.quantity], [tr('도입', 'Since'), e.year]].filter((x) => x[1]);
-        html += `<article class="card equip">
+    else html += `<div class="grid grid-equip">${items.map((e) => `<article class="card equip">
           ${imgUrl(e.photo_url) ? `<div class="equip-photo"><img src="${esc(imgUrl(e.photo_url))}" alt="${esc(e.name)}" loading="lazy"></div>` : ''}
           <div class="equip-body">
             <div class="equip-top"><h3>${esc(e.name)}</h3></div>
-            ${spec.length ? `<dl class="equip-spec">${spec.map((s) => `<dt>${s[0]}</dt><dd>${esc(s[1])}</dd>`).join('')}</dl>` : ''}
             ${e.description ? `<p class="equip-desc">${nl2br(e.description)}</p>` : ''}
-            <div class="equip-foot">
+            ${safeUrl(e.link) || Auth.approved() ? `<div class="equip-foot">
               ${safeUrl(e.link) ? `<a href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener">${tr('사양 보기', 'Specs')}</a>` : ''}
               ${Auth.approved() ? `<button class="link-btn" data-edit-equip="${esc(e.id)}">수정</button>` : ''}
-              <span class="muted equip-id">${e.updated_at ? tr('업데이트 ', 'Updated ') + esc(String(e.updated_at).slice(0, 10)) : ''}</span>
-            </div>
-          </div></article>`;
-      });
-      html += `</div></div>`;
-    });
+            </div>` : ''}
+          </div></article>`).join('')}</div>`;
     root.innerHTML = html;
     const reload = () => renderEquipment(root);
     const add = $('[data-add-equip]', root);
