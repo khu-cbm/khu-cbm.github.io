@@ -1386,7 +1386,6 @@
     const fields = [
       { name: 'name', label: '장비명', required: true, wide: true },
       { name: 'category', label: '분류', type: 'select', options: CATEGORIES, required: true },
-      { name: 'status', label: '상태', type: 'select', options: STATUSES, required: true },
       { name: 'model', label: '모델명' },
       { name: 'maker', label: '제조사' },
       { name: 'quantity', label: '수량', placeholder: '카메라 12대' },
@@ -1403,7 +1402,7 @@
       const v = readForm(form, fields);
       if (v.link && !safeUrl(v.link)) throw new Error('링크는 http:// 또는 https:// 로 시작해야 합니다.');
       const row = {};
-      ['name', 'category', 'status', 'model', 'maker', 'quantity', 'year', 'description', 'link'].forEach((k) => { row[k] = v[k]; });
+      ['name', 'category', 'model', 'maker', 'quantity', 'year', 'description', 'link'].forEach((k) => { row[k] = v[k]; });
       if (v.photo_url__remove) row.photo_url = '';
       if (v.photo_url.length) row.photo_url = await uploadImage(v.photo_url[0], 'equipment', { max: 1200 });
       const res = e ? await sb.from('equipment').update(row).eq('id', e.id).select().maybeSingle()
@@ -1428,7 +1427,7 @@
         html += `<article class="card equip">
           ${imgUrl(e.photo_url) ? `<div class="equip-photo"><img src="${esc(imgUrl(e.photo_url))}" alt="${esc(e.name)}" loading="lazy"></div>` : ''}
           <div class="equip-body">
-            <div class="equip-top"><h3>${esc(e.name)}</h3><span class="status ${STATUS_CLASS[e.status] || 'off'}">${esc(EN ? STATUS_EN[e.status] || e.status : e.status)}</span></div>
+            <div class="equip-top"><h3>${esc(e.name)}</h3></div>
             ${spec.length ? `<dl class="equip-spec">${spec.map((s) => `<dt>${s[0]}</dt><dd>${esc(s[1])}</dd>`).join('')}</dl>` : ''}
             ${e.description ? `<p class="equip-desc">${nl2br(e.description)}</p>` : ''}
             <div class="equip-foot">
@@ -1578,7 +1577,7 @@
         ${myPubs.length ? `<ol class="pub-list">${myPubs.map((p) => pubItem(p, mm)).join('')}</ol>` : emptyBox('아직 연결된 논문이 없습니다. ORCID를 등록하거나 논문 페이지에서 직접 등록하세요.')}
       </section>
       <section class="section"><h2 class="section-title">바로가기</h2>
-        <div class="quick-links"><a class="card quick" href="${link('/news/')}">📰 소식 올리기 (논문 게재·수상·학회)</a><a class="card quick" href="${link("/about/")}#equipment">🔧 장비 등록·상태 변경</a><a class="card quick" href="${link('/publications/')}?type=conference">🎤 학회 발표 보기</a></div>
+        <div class="quick-links"><a class="card quick" href="${link('/news/')}">📰 소식 올리기 (논문 게재·수상·학회)</a><a class="card quick" href="${link("/about/")}#equipment">🔧 장비 등록·수정</a><a class="card quick" href="${link('/publications/')}?type=conference">🎤 학회 발표 보기</a></div>
       </section>
       <section class="section"><h2 class="section-title">계정 · 비밀번호 변경</h2>
         ${Auth.account.must_change_password ? '<p class="notice">임시 비밀번호로 로그인했습니다. 지금 새 비밀번호를 정해 주세요.</p>' : ''}
