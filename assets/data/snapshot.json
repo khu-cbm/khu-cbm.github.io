@@ -1,5 +1,66 @@
 {
- "equipment": [],
+ "equipment": [
+  {
+   "category": "힘·압력 측정",
+   "created_at": "2026-12-18T11:29:05.542007+00:00",
+   "description": "지면반력계로, 동작 중 지면반력과 압력중심(COP)을 측정합니다.",
+   "id": "794de5e7-6507-409e-8e5a-2185febc9937",
+   "link": "",
+   "maker": "Bertec",
+   "model": "",
+   "name": "Bertec Force Plate",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/equipment/bertec-forceplate-1797593342.jpg",
+   "quantity": "",
+   "status": "사용 가능",
+   "updated_at": "2026-12-18T11:29:05.542007+00:00",
+   "year": ""
+  },
+  {
+   "category": "힘·압력 측정",
+   "created_at": "2026-12-18T12:13:25.790527+00:00",
+   "description": "압력 센서(FSR) 깔창으로, 보행 중 뒤꿈치와 앞발의 접지 시점과 상대적인 힘의 크기를 측정합니다.",
+   "id": "4237fe68-dfbf-485c-a1e7-922ae65f924f",
+   "link": "",
+   "maker": "자체 제작",
+   "model": "",
+   "name": "KHU Insole",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/equipment/khu-insole-1797596209.jpg",
+   "quantity": "",
+   "status": "사용 가능",
+   "updated_at": "2026-12-18T12:18:49.329913+00:00",
+   "year": ""
+  },
+  {
+   "category": "모션캡처",
+   "created_at": "2026-12-18T12:06:25.346262+00:00",
+   "description": "광학식 모션캡처 카메라로, 반사 마커를 추적해 인체 움직임을 3차원으로 측정합니다.",
+   "id": "0547d9b5-59fe-4885-a57e-7c4ad01bfb90",
+   "link": "",
+   "maker": "OptiTrack",
+   "model": "Prime 13W",
+   "name": "OptiTrack Prime 13W",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/equipment/optitrack-prime13w-1797595582.jpg",
+   "quantity": "",
+   "status": "사용 가능",
+   "updated_at": "2026-12-18T12:06:25.346262+00:00",
+   "year": ""
+  },
+  {
+   "category": "근전도",
+   "created_at": "2026-12-18T11:08:29.744786+00:00",
+   "description": "무선 표면 근전도(EMG) 센서로, 동작 중 근육의 활성도를 측정합니다.",
+   "id": "d2030a5b-ec33-4820-b4cb-c2b74d5954ac",
+   "link": "",
+   "maker": "Cometa",
+   "model": "Pico EMG",
+   "name": "Pico EMG",
+   "photo_url": "https://rilbtpeuziblxkrotvok.supabase.co/storage/v1/object/public/media/equipment/pico-emg-1797592107.jpg",
+   "quantity": "",
+   "status": "사용 가능",
+   "updated_at": "2026-12-18T11:08:29.744786+00:00",
+   "year": ""
+  }
+ ],
  "gallery": [
   {
    "category": "영상",
@@ -1529,15 +1590,6 @@
    "updated_at": "2026-11-28T03:00:35.03777+00:00"
   },
   {
-   "body": "사람의 움직임에 관심 있는 석사·박사과정생과 학부연구생을 모집합니다.\n자기소개와 관심 연구 분야를 이메일로 보내 주세요.",
-   "body_en": "We welcome M.S. and Ph.D. students and undergraduate interns interested in human movement.\nPlease send a short introduction and your research interests by email.",
-   "key": "about_join",
-   "title": "함께할 연구원 모집",
-   "title_en": "Join Us",
-   "tr_hash": null,
-   "updated_at": "2026-12-17T12:40:31.766376+00:00"
-  },
-  {
    "body": "## 임상운동역학 · 상해\n근골격계 질환과 상해가 움직임을 어떻게 바꾸는지 분석합니다.\n- 관절 질환·수술 후 환자의 보행과 동작 특성\n- 상해 발생 기전과 위험 요인\n- 재활·운동 중재의 효과 검증\n\n## 보행 분석\n다양한 환경에서의 보행을 정량화하고 낙상 위험을 평가합니다.\n- 경사로·계단·미끄러운 지면에서의 보행 적응\n- 노인·환자군의 보행 특성과 낙상 위험\n- 모션캡처·지면반력·족저압 기반 정밀 분석\n\n## 머신러닝 · 딥러닝\n동작 데이터를 AI로 분석해 실험실 밖에서도 쓸 수 있는 평가 기술을 만듭니다.\n- IMU 기반 보행 지면 분류와 보행 이벤트 검출\n- 영상 기반(마커리스) 동작 분석\n- 낙상·상해 위험 예측 모델\n\n## 웨어러블 · 자세 제어\n웨어러블 센서로 일상 속 움직임과 균형 능력을 측정합니다.\n- 다채널 IMU·근전도 측정 시스템 개발\n- 정적·동적 자세 안정성 분석\n- 실생활 장기 동작 모니터링",
    "body_en": "## Clinical Biomechanics · Injury\nHow musculoskeletal conditions and injuries change the way people move.\n- Gait and movement after joint disorders and surgery\n- Injury mechanisms and risk factors\n- Effects of rehabilitation and exercise interventions\n\n## Gait Analysis\nQuantifying walking in diverse environments and assessing fall risk.\n- Gait adaptation on slopes, stairs and slippery surfaces\n- Gait characteristics and fall risk in older adults and patients\n- Precise analysis with motion capture, force plates and plantar pressure\n\n## Machine Learning · Deep Learning\nAI analysis of movement data for assessment tools that work outside the lab.\n- IMU-based terrain classification and gait-event detection\n- Markerless (video-based) motion analysis\n- Fall and injury risk prediction models\n\n## Wearables · Postural Control\nMeasuring everyday movement and balance with wearable sensors.\n- Multichannel IMU/EMG measurement systems\n- Static and dynamic postural stability\n- Long-term real-world movement monitoring",
    "key": "about_research",
@@ -1545,6 +1597,15 @@
    "title_en": "Research",
    "tr_hash": null,
    "updated_at": "2026-11-28T06:57:11.873137+00:00"
+  },
+  {
+   "body": "임상역학에 관심 있는 석사·박사과정생과 학부연구생을 모집합니다.\n자기소개와 관심 연구 분야를 이메일로 보내 주세요.",
+   "body_en": "We welcome M.S. and Ph.D. students and undergraduate interns interested in human movement.\nPlease send a short introduction and your research interests by email.",
+   "key": "about_join",
+   "title": "연구원 모집",
+   "title_en": "Join Us",
+   "tr_hash": null,
+   "updated_at": "2026-12-18T11:31:53.70437+00:00"
   },
   {
    "body": "Biomechanics Lab (1F), College of Physical Education, Kyung Hee University Global Campus, 1732 Deogyeong-daero, Giheung-gu, Yongin-si, Gyeonggi-do 17104, Republic of Korea",
