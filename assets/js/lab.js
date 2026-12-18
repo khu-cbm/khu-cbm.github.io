@@ -1409,8 +1409,9 @@
   }
 
   async function renderEquipment(root) {
-    // 분류 없이 이름순으로 나열 (장비명 + 설명)
-    const items = (await load('equipment')).sort((a, b) => byKo(a.name, b.name));
+    // 분류 없이 이름순으로 나열 (장비명 + 설명). 연구실 자체 제작 장비는 맨 뒤
+    const own = (e) => (e.maker === '자체 제작' ? 1 : 0);
+    const items = (await load('equipment')).sort((a, b) => own(a) - own(b) || byKo(a.name, b.name));
     let html = `<div class="section-head"><h2 class="section-title">${tr('보유 장비', 'Equipment')}</h2><div class="page-actions">` +
       (Auth.approved() ? `<button class="btn btn-sm btn-primary" data-add-equip>${tr('장비 등록', 'Add equipment')}</button>` : '') + `</div></div>`;
     if (!items.length) html += emptyBox(tr('아직 등록된 장비가 없습니다.', 'No equipment listed yet.'));
